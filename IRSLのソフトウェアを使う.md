@@ -46,3 +46,13 @@ docker compose -f <downloaded-compose>.yaml [ -p name ] up
 ```bash
 VNC_PORT=11111 docker compose -f <downloaded-compose>.yaml [ -p name ] up
 ```
+
+### Tips
+
+- GPUを使う場合
+
+以下のように、Xサーバーへのルートのローカルユーザーのアクセスを許可する必要があります。
+
+```bash
+xhost +si:localuser:root
+```
