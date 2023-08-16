@@ -56,3 +56,69 @@ VNC_PORT=11111 docker compose -f <downloaded-compose>.yaml [ -p name ] up
 ```bash
 xhost +si:localuser:root
 ```
+
+# ローカルマシンでの実行(Linux, Windows-wsl)
+
+## 実行方法
+
+以下のスクリプトを実行する
+
+```
+./run.sh [OPTIONS] [ choreonoid (-- args) | assembler | jypyter | choreonoid-console | python (-- args) | ipython (-- args) ] [ -- args ]
+```
+
+### コマンド
+
+以下のコマンドが使用できる
+
+|コマンド|説明|
+|:---:|:---|
+|choreonoid|choreonoidの実行|
+|assembler|RobotAssemblerの実行|
+|jupyter|jupyter labの実行(ブラウザから使うと同等のjupyterへの接続ができる)|
+|choreonoid-console|consoleが繋がったchoreonoidの実行|
+|python|pythonの実行|
+|ipython|ipythonの実行|
+
+- **Note**
+
+上記コマンド以外は、```--``` の後に渡すコマンドがそのまま `docker run` に渡されます。
+
+例えば、以下でインタラクティブなbashが立ち上がります。
+
+```
+./run.sh -it -- bash
+```
+
+
+### オプション(OPTIONS)
+
+以下のオプションが使用できる
+
+| オプション | （ロング）| 説明 |
+|:---:|:---:|:--- |
+|-D | --devel | development イメージを使う |
+|-G | --no-gpu | GPUを使用しない |
+|-H | --hub | docker hub のイメージを使う |
+|-N | --name | containerの名前を付ける |
+|-U | --user | ホストマシンのユーザーを使う |
+|-j | --jupyter-dir | jupyterで使うディレクトリ指定 |
+|-p | --port | jupyterのポート番号 |
+|-v | --verbose | |
+|-w | --workspace | マウントされるディレクトリの指定 |
+|-it | | -it オプションを付ける(bashの立ち上げ等に有効) |
+| |--pull | 開始前にイメージをpullする |
+| |--help | ヘルプの表示 |
+
+- defaultで使用するイメージ(ローカルでのイメージビルドが必要)
+```
+repo.irsl.eiiris.tut.ac.jp/irsl_system:noetic
+```
+- --develオプション時
+```
+repo.irsl.eiiris.tut.ac.jp/irsl_system_devel:noetic
+```
+- --hubオプション時(DockerHubからイメージをpullできます)
+```
+irslrepo/irsl_system:noetic
+```
