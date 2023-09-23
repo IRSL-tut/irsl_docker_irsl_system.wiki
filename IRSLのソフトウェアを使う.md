@@ -58,13 +58,18 @@ xhost +si:localuser:root
 ```
 
 # ローカルマシンでの実行(Linux, Windows-wsl)
+## 準備
+```
+git clone https://github.com/IRSL-tut/irsl_docker_irsl_system.git
+cds irsl_docker_irsl_system
+```
 
 ## 実行方法
 
 以下のスクリプトを実行する
 
 ```
-./run.sh [OPTIONS] [ choreonoid (-- args) | assembler | jypyter | choreonoid-console | python (-- args) | ipython (-- args) ] [ -- args ]
+./run.sh --hub [OPTIONS] [ choreonoid (-- args) | assembler | jypyter | choreonoid-console | python (-- args) | ipython (-- args) ] [ -- args ]
 ```
 
 ### コマンド
